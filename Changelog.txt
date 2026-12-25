@@ -1,4 +1,3 @@
-### Added
+HotKeyで表示した場合のデフォルト動作の変更
 
-### Fixed
-- Fixed a conflict where the global copy shortcut (Cmd+C) intercepted the native copy command when text was selected in the editor.
+https://github.com/tokorom/PromptTap/issues/2
