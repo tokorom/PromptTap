@@ -712,25 +712,8 @@ final class PromptTapModel: ObservableObject {
             return targetHistory.first
         }()
 
-        if isHotkey {
-            let buffer = currentPromptBuffer
-            let needsClear = !buffer.isEmpty && !history.contains(where: { $0.text == buffer })
-
-            requestSelection([.current]) { [weak self] in
-                guard let self else { return }
-                if needsClear {
-                    self.addToHistory(buffer)
-                    self.currentPromptBuffer = ""
-                }
-            }
-
-            if let targetApp {
-                setTarget(targetApp)
-            }
-        } else if previousApplication == nil {
-            if let targetApp {
-                setTarget(targetApp)
-            }
+        if let targetApp, isHotkey || previousApplication == nil {
+            setTarget(targetApp)
         }
 
         if isHotkey {
